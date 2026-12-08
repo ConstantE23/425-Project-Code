@@ -1,0 +1,40 @@
+seed: 42
+device: auto
+precision: bf16
+data:
+  embeddings_dir: artifacts/embeddings
+  manifest_path: artifacts/audit/manifest.json
+  max_concepts: 128
+safety:
+  restricted_decoder: true
+model:
+  variant: two_tower
+  preset: small
+  concept_dim: 1024
+  gradient_checkpointing: false
+  ffn_type: swiglu
+  norm_type: rms
+  dropout: 0.1
+  attention_dropout: 0.0
+  frontend_dropout: 0.0
+  final_dropout: 0.0
+  mha_output_proj_bias: true
+  rope_theta: 10000.0
+  diffusion:
+    num_train_steps: 100
+    num_sample_steps: 40
+    cfg_scale: 3.0
+    guidance_rescale: 0.7
+    initial_noise_scale: 0.6
+    epsilon_scaling: 1.00045
+    cond_drop_prob: 0.15
+training:
+  batch_size: 16
+  epochs: 20
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 100
+  grad_clip: 1.0
+  checkpoint_every_epochs: 5
+  resume_from: null
+output_dir: artifacts/lcm_two_tower

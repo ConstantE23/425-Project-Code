@@ -1,0 +1,37 @@
+seed: 42
+device: cuda
+precision: bf16
+data:
+  concepts_path: data/concepts.jsonl
+  manifest_path: artifacts_benign/audit/manifest.json
+  tokenizer_path: artifacts_benign/tokenizer/tokenizer.json
+  teacher_cache_path: null
+  teacher_index_path: null
+safety:
+  restricted_decoder: true
+model:
+  preset: small
+  bottleneck_dim: 1024
+  max_len: 512
+  pooling: attention
+  l2_normalize: false
+  init_from_pretrained: null
+  gradient_checkpointing: false
+dae:
+  mask_prob: 0.20
+  span_delete_prob: 0.10
+  shuffle_prob: 0.15
+loss_weights:
+  stage1: {ce_recon: 1.0, dae: 1.0, mse_align: 0.0, desc: 0.0}
+  stage2: {ce_recon: 1.0, dae: 0.5, mse_align: 0.0, desc: 0.0}
+training:
+  stage1_epochs: 5
+  stage2_epochs: 0
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 200
+  grad_clip: 1.0
+  checkpoint_every_epochs: 2
+  resume_from: null
+output_dir: artifacts_benign/ae

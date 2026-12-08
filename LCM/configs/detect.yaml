@@ -1,0 +1,31 @@
+seed: 42
+device: auto
+precision: bf16
+data:
+  embeddings_dir: artifacts/embeddings
+  manifest_path: artifacts/audit/manifest.json
+  lcm_checkpoint: artifacts/lcm_base/checkpoint_best.pt
+  max_concepts: 128
+safety:
+  restricted_decoder: true
+detector:
+  pooling: attention
+  hidden_dim: 256
+  dropout: 0.1
+  loss_type: focal
+  focal_gamma: 2.0
+  aux_lcm_weight: 1.0
+  det_loss_weight: 0.25
+  unfreeze_top_layers: 1
+  calibration: temperature
+  target_fprs: [0.001, 0.01]
+  realistic_base_rate: 0.01
+training:
+  batch_size: 16
+  epochs: 15
+  lr: 1.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  checkpoint_every_epochs: 5
+  resume_from: null
+output_dir: artifacts/detect

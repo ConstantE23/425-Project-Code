@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=69.0.0", "wheel>=0.43.0"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "codelcm"
+version = "0.1.0"
+description = "Code-Concept Large Concept Model (Encoder, Decoder, LCM) for static malware detection"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5.0,<3.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "pyyaml>=6.0.1,<7.0.0",
+    "tokenizers>=0.20.0,<1.0.0",
+    "scikit-learn>=1.5.0,<2.0.0",
+    "pyarrow>=17.0.0,<20.0.0",
+    "psutil>=6.0.0,<7.0.0",
+]
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "ruff>=0.7.0,<1.0.0",
+    "mypy>=1.11.0,<2.0.0",
+    "types-PyYAML>=6.0.12,<7.0.0",
+    "types-psutil>=6.0.0,<7.0.0",
+]
+teacher = [
+    "sentence-transformers>=3.0.0,<4.0.0",
+    "transformers>=4.44.0,<5.0.0",
+]
+[project.scripts]
+lcm = "codelcm.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["B008"]
+[tool.mypy]
+strict = true
+warn_unused_ignores = true
+disallow_any_generics = true
+mypy_path = "src"
+[[tool.mypy.overrides]]
+module = [
+    "tokenizers.*",
+    "sklearn.*",
+    "pyarrow.*",
+    "sonar.*",
+    "sentence_transformers.*",
+    "transformers.*",
+]
+ignore_missing_imports = true

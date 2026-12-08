@@ -1,0 +1,32 @@
+seed: 42
+device: auto
+precision: bf16
+data:
+  concepts_path: data/concepts.jsonl
+  manifest_path: artifacts/audit/manifest.json
+  tokenizer_path: artifacts/tokenizer/tokenizer.json
+  teacher_cache_path: artifacts/teacher/teacher_embeddings.npy
+  teacher_index_path: artifacts/teacher/teacher_index.json
+safety:
+  restricted_decoder: true
+model:
+  preset: base
+  d_model: 768
+  n_layers: 12
+  n_heads: 12
+  bottleneck_dim: 1024
+  max_len: 512
+  pooling: attention
+  l2_normalize: true
+  init_from_pretrained: null
+  gradient_checkpointing: false
+training:
+  batch_size: 32
+  epochs: 10
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 200
+  grad_clip: 1.0
+  checkpoint_every_epochs: 2
+  resume_from: null
+output_dir: artifacts/align
